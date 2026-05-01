@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FinWise – Smart Personal Finance Tracker. Track income, expenses, savings goals, and get AI-powered weekly spending suggestions." />
+  <title>FinWise – Smart Personal Finance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">💰</span>
+      <span class="nav-title">FinWise</span>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-date" id="navDate"></span>
+      <button class="btn btn-ghost" id="resetBtn">↺ Reset</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ AI-Powered Finance</div>
+      <h1 class="hero-title">Take Control of<br /><span class="gradient-text">Your Money</span></h1>
+      <p class="hero-subtitle">Track expenses, set goals, and get intelligent weekly budget suggestions tailored for students and young adults.</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- SECTION 01: SETUP -->
+    <section class="section" id="setupSection">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <h2 class="section-title">Financial Profile</h2>
+          <p class="section-subtitle">Enter your monthly details to get started</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card glass-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <h3 class="card-title">Income &amp; Goals</h3>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="income">Monthly Income (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input class="form-input" id="income" type="number" placeholder="e.g. 25000" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="savingsGoal">Savings Goal (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input class="form-input" id="savingsGoal" type="number" placeholder="e.g. 5000" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="daysLeft">Days Remaining in Month</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">📅</span>
+              <input class="form-input" id="daysLeft" type="number" placeholder="e.g. 18" min="1" max="31" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass-card">
+          <div class="card-header">
+            <span class="card-icon">🧾</span>
+            <h3 class="card-title">Spending So Far</h3>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="foodSpent">🍔 Food &amp; Dining (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input class="form-input" id="foodSpent" type="number" placeholder="e.g. 3500" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="transportSpent">🚌 Transport (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input class="form-input" id="transportSpent" type="number" placeholder="e.g. 800" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="shoppingSpent">🛍️ Shopping / Accessories (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input class="form-input" id="shoppingSpent" type="number" placeholder="e.g. 2000" min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="otherSpent">📦 Others (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix">₹</span>
+              <input class="form-input" id="otherSpent" type="number" placeholder="e.g. 500" min="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" id="analyzeBtn">
+          <span class="btn-icon">🤖</span> Analyze My Finances
+          <span class="btn-shimmer"></span>
+        </button>
+        <button class="btn btn-secondary" id="addExpenseBtn">
+          <span class="btn-icon">➕</span> Log New Expense
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SUMMARY -->
+    <section class="section hidden" id="summarySection">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <h2 class="section-title">Financial Snapshot</h2>
+          <p class="section-subtitle">Your money at a glance</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card stat-income">
+          <div class="stat-label">Monthly Income</div>
+          <div class="stat-value" id="statIncome">₹0</div>
+          <div class="stat-sub">Total earnings</div>
+          <div class="stat-icon">💼</div>
+        </div>
+        <div class="stat-card stat-expense">
+          <div class="stat-label">Total Spent</div>
+          <div class="stat-value" id="statExpenses">₹0</div>
+          <div class="stat-sub">Across all categories</div>
+          <div class="stat-icon">💸</div>
+        </div>
+        <div class="stat-card stat-balance">
+          <div class="stat-label">Balance Left</div>
+          <div class="stat-value" id="statBalance">₹0</div>
+          <div class="stat-sub">Available to spend</div>
+          <div class="stat-icon">🏦</div>
+        </div>
+        <div class="stat-card stat-savings">
+          <div class="stat-label">Savings Goal</div>
+          <div class="stat-value" id="statGoal">₹0</div>
+          <div class="stat-sub" id="statGoalStatus">On track</div>
+          <div class="stat-icon">🎯</div>
+        </div>
+      </div>
+
+      <!-- Savings Progress -->
+      <div class="progress-card glass-card">
+        <div class="progress-info">
+          <h3 class="progress-title">Savings Progress</h3>
+          <p class="progress-desc" id="progressDesc">You need ₹0 more to hit your goal.</p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="savingsProgressBar" style="width:0%"></div>
+            </div>
+            <span class="progress-pct" id="savingsPct">0%</span>
+          </div>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6c63ff"/>
+                <stop offset="100%" stop-color="#00d4ff"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="60" cy="60" r="50" />
+            <circle class="ring-fill" id="savingsRing" cx="60" cy="60" r="50"
+              stroke-dasharray="314" stroke-dashoffset="314" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="ringPct">0%</span>
+            <span class="ring-label">Saved</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="card glass-card">
+        <div class="card-header">
+          <span class="card-icon">📈</span>
+          <h3 class="card-title">Spending Breakdown</h3>
+        </div>
+        <div class="category-list" id="categoryList"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: AI SUGGESTIONS -->
+    <section class="section hidden" id="aiSection">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <h2 class="section-title">AI Weekly Budget Plan</h2>
+          <p class="section-subtitle">Smart suggestions based on your spending patterns</p>
+        </div>
+      </div>
+
+      <div class="ai-thinking" id="aiThinking">
+        <div class="thinking-dots"><span></span><span></span><span></span></div>
+        <p>Analyzing your finances…</p>
+      </div>
+
+      <div class="ai-results hidden" id="aiResults">
+
+        <div id="warningsBlock" class="warnings-block hidden">
+          <div class="warn-header">⚠️ Overspending Alerts</div>
+          <ul class="warn-list" id="warnList"></ul>
+        </div>
+
+        <div class="limits-grid">
+          <div class="limit-card lc-weekly">
+            <div class="lc-icon">📅</div>
+            <div class="lc-label">Weekly Limit</div>
+            <div class="lc-value" id="weeklyLimit">₹0</div>
+            <div class="lc-sub">Safe weekly spend</div>
+          </div>
+          <div class="limit-card lc-daily">
+            <div class="lc-icon">☀️</div>
+            <div class="lc-label">Daily Limit</div>
+            <div class="lc-value" id="dailyLimit">₹0</div>
+            <div class="lc-sub">Keep under this</div>
+          </div>
+          <div class="limit-card lc-food">
+            <div class="lc-icon">🍔</div>
+            <div class="lc-label">Food Budget</div>
+            <div class="lc-value" id="foodBudget">₹0</div>
+            <div class="lc-sub">Weekly food spend</div>
+          </div>
+          <div class="limit-card lc-shopping">
+            <div class="lc-icon">🛍️</div>
+            <div class="lc-label">Shopping Budget</div>
+            <div class="lc-value" id="shoppingBudget">₹0</div>
+            <div class="lc-sub">Weekly shopping</div>
+          </div>
+        </div>
+
+        <div class="suggestion-card glass-card">
+          <div class="suggestion-icon">💡</div>
+          <div class="suggestion-body">
+            <div class="suggestion-label">Savings Suggestion</div>
+            <p class="suggestion-text" id="savingsSuggestion"></p>
+          </div>
+        </div>
+
+        <div class="tips-card glass-card">
+          <div class="card-header">
+            <span class="card-icon">🚀</span>
+            <h3 class="card-title">Smart Money Tips</h3>
+          </div>
+          <ul class="tips-list" id="tipsList"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 04: EXPENSE LOG -->
+    <section class="section hidden" id="expenseLogSection">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <h2 class="section-title">Expense Log</h2>
+          <p class="section-subtitle">All your recorded transactions</p>
+        </div>
+      </div>
+      <div class="card glass-card">
+        <div class="table-wrap">
+          <table class="exp-table" id="expTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="expTableBody">
+              <tr class="empty-row">
+                <td colspan="5">No expenses logged yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD EXPENSE MODAL -->
+  <div class="modal-backdrop hidden" id="expenseModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Log New Expense</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="expDesc">Description</label>
+        <input class="form-input" id="expDesc" type="text" placeholder="e.g. Lunch at canteen" style="padding-left:0.9rem" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="expAmount">Amount (₹)</label>
+        <div class="input-wrapper">
+          <span class="input-prefix">₹</span>
+          <input class="form-input" id="expAmount" type="number" placeholder="e.g. 120" min="0" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="expCategory">Category</label>
+        <select class="form-input form-select" id="expCategory">
+          <option value="food">🍔 Food &amp; Dining</option>
+          <option value="transport">🚌 Transport</option>
+          <option value="shopping">🛍️ Shopping</option>
+          <option value="others">📦 Others</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="expDate">Date</label>
+        <input class="form-input" id="expDate" type="date" style="padding-left:0.9rem" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" id="modalSave">
+          <span>💾</span> Save Expense
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer class="footer">
+    <p>FinWise &copy; 2026 &mdash; Your smart money companion 💰</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
